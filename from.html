@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Form Validation</title>
+</head>
+
+<body>
+
+<h2>Registration Form</h2>
+
+
+Name: <input type="text" id="name"><br><br>
+
+Password: <input type="password" id="pass"><br><br>
+
+Email: <input type="text" id="email"><br><br>
+Course:
+<select id="course">
+<option>HTML</option>
+<option>JavaScript</option>
+<option>PHP</option>
+</select>
+<br><br>
+
+Gender:
+<input type="radio" name="gender" value="Male">Male
+<input type="radio" name="gender" value="Female">Female
+
+<br><br>
+
+Department:
+<select id="dept">
+
+<option>CSE</option>
+<option>EEE</option>
+<option>BBA</option>
+</select>
+
+<br><br>
+
+<input type="submit" value="Submit">
+<input type="reset" value="reset">
+<form onsubmit="return validate()">
+
+
+<script>
+
+
+function validate(){
+
+var name=document.getElementById("name").value;
+var pass=document.getElementById("pass").value;
+var email=document.getElementById("email").value;
+
+if(name==""){
+alert("Name cannot be empty");
+return false;
+}
+
+if(pass.length<5){
+alert("Password must be at least 5 characters");
+return false;
+}
+
+if(email==""){
+alert("Enter Email");
+return false;
+}
+
+if(email.indexOf("@")==-1 || email.indexOf(".")==-1){
+alert("Enter Valid Email");
+return false;
+}
+
+var w=window.open();
+
+w.document.write("<h3>User Information</h3>");
+w.document.write("Name: "+name+"<br>");
+w.document.write("Email: "+email);
+
+return false;
+
+}
+</script>
+</form>
+
+
+
+</body>
+</html>
